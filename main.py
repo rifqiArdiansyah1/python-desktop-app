@@ -2,7 +2,7 @@
 =============================================================
   UTS Pemrograman GUI - Rifqi Ardiansyah
   Aplikasi Konversi Jarak: Meter → Kilometer
-  Dibuat menggunakan Python Tkinter
+  Dibuat menggunakan Python Tkinter (Modern Edition)
 =============================================================
 """
 
@@ -11,19 +11,16 @@ from tkinter import messagebox
 
 
 # ─────────────────────────────────────────────
-# FUNGSI UTAMA: Logika Konversi
+# FUNGSI UTAMA: Logika Konversi & UI Helpers
 # ─────────────────────────────────────────────
 def konversi_jarak():
     """
     Mengambil nilai dari Entry, mengonversinya ke float,
     lalu membaginya dengan 1000 untuk mendapat nilai dalam KM.
-    Menampilkan hasil pada label_hasil.
-    Jika input tidak valid, tampilkan messagebox error.
     """
     input_nilai = entry_meter.get().strip()
 
     try:
-        # Coba konversi input ke float; ValueError jika gagal
         meter = float(input_nilai)
         kilometer = meter / 1000
 
@@ -33,197 +30,216 @@ def konversi_jarak():
         else:
             hasil_str = f"Hasil: {kilometer} KM"
 
-        # Perbarui teks label output
-        label_hasil.config(text=hasil_str, fg="#2ecc71")
+        # Perbarui teks label output dengan warna sukses
+        label_hasil.config(text=hasil_str, fg=ACCENT_SUCCESS)
 
     except ValueError:
-        # Input kosong atau bukan angka
         messagebox.showerror(
             title="Input Tidak Valid",
             message="Masukkan angka yang valid!"
         )
-        label_hasil.config(text="Hasil: -", fg="#e74c3c")
+        label_hasil.config(text="Hasil: -", fg=ACCENT_DANGER)
 
 
 def reset_input():
     """Bersihkan field input dan reset label hasil."""
     entry_meter.delete(0, tk.END)
-    label_hasil.config(text="Hasil: -", fg="#bdc3c7")
+    label_hasil.config(text="Hasil: -", fg=TEXT_DIM)
     entry_meter.focus()
 
 
+def on_hover(btn, color):
+    """Efek saat mouse masuk ke area tombol."""
+    btn.config(bg=color)
+
+
+def on_leave(btn, color):
+    """Efek saat mouse keluar dari area tombol."""
+    btn.config(bg=color)
+
+
 # ─────────────────────────────────────────────
-# TAHAP 1: Inisialisasi Jendela Utama
+# TAHAP 1: Inisialisasi & Tema Modern
 # ─────────────────────────────────────────────
 root = tk.Tk()
-root.title("UTS Pemrograman GUI - Rifqi Ardiansyah")
-root.geometry("430x320")
-root.resizable(False, False)
+root.title("Modern Distance Converter - Rifqi Ardiansyah")
 
-# Warna latar belakang (bukan putih standar)
-BG_COLOR      = "#1a1a2e"   # navy gelap
-FRAME_BG      = "#16213e"   # biru sangat gelap
-ACCENT        = "#0f3460"   # biru tua
-HIGHLIGHT     = "#e94560"   # merah cerah / aksen
-TEXT_COLOR    = "#eaeaea"   # putih susu
-ENTRY_BG      = "#0f3460"
-ENTRY_FG      = "#ffffff"
-BTN_CONVERT   = "#e94560"
-BTN_RESET     = "#444466"
+# Ukuran otomatis (responsive)
+root.minsize(400, 350) 
+root.resizable(True, True)
+
+# Palette Warna Modern (Catppuccin-inspired)
+BG_COLOR       = "#1e1e2e"  # Background utama
+SURFACE_COLOR  = "#313244"  # Latar belakang card/frame
+ACCENT_PRIMARY = "#89b4fa"  # Biru (Aksen utama)
+ACCENT_SUCCESS = "#a6e3a1"  # Hijau (Hasil/Berhasil)
+ACCENT_DANGER  = "#f38ba8"  # Merah (Error)
+TEXT_MAIN      = "#cdd6f4"  # Teks utama
+TEXT_DIM       = "#a6adc8"  # Teks redup (secondary)
+ENTRY_BG       = "#45475a"  # Background input
 
 root.configure(bg=BG_COLOR)
 
 # ─────────────────────────────────────────────
-# TAHAP 2: Menu Bar  (File → Exit)
+# TAHAP 2: Header & Custom Menu Bar
 # ─────────────────────────────────────────────
-menu_bar = tk.Menu(root)
-
-menu_file = tk.Menu(menu_bar, tearoff=0, bg=ACCENT, fg=TEXT_COLOR,
-                    activebackground=HIGHLIGHT, activeforeground="white")
-menu_file.add_command(label="Exit", command=root.destroy)
-
-menu_bar.add_cascade(label="File", menu=menu_file)
-root.config(menu=menu_bar)
-
-# ─────────────────────────────────────────────
-# TAHAP 3: Header / Judul Aplikasi
-# ─────────────────────────────────────────────
-header_frame = tk.Frame(root, bg=HIGHLIGHT, pady=10)
+# Header Frame
+header_frame = tk.Frame(root, bg=BG_COLOR, pady=20)
 header_frame.pack(fill="x")
 
 tk.Label(
     header_frame,
-    text="⚡ Kalkulator Konversi Jarak",
-    font=("Segoe UI", 14, "bold"),
-    bg=HIGHLIGHT,
-    fg="white"
+    text="DISTANCE CONVERTER",
+    font=("Segoe UI", 18, "bold"),
+    bg=BG_COLOR,
+    fg=ACCENT_PRIMARY
 ).pack()
 
 tk.Label(
     header_frame,
-    text="Meter  →  Kilometer",
+    text="Simple • Precise • Modern",
     font=("Segoe UI", 9),
-    bg=HIGHLIGHT,
-    fg="#ffe0e0"
+    bg=BG_COLOR,
+    fg=TEXT_DIM
 ).pack()
 
-# ─────────────────────────────────────────────
-# TAHAP 3: LabelFrame + Grid Layout
-# ─────────────────────────────────────────────
-lf_input = tk.LabelFrame(
-    root,
-    text="  Input Konversi  ",
-    font=("Segoe UI", 10, "bold"),
-    bg=FRAME_BG,
-    fg=TEXT_COLOR,
-    bd=2,
-    relief="groove",
-    padx=20,
-    pady=15
-)
-lf_input.pack(fill="both", expand=True, padx=20, pady=15)
+# Custom Menu Bar (Di bawah Judul)
+menu_frame = tk.Frame(root, bg=SURFACE_COLOR, height=2)
+menu_frame.pack(fill="x", padx=40, pady=(0, 10))
 
-# Baris 0: Label keterangan + Entry
+btn_exit = tk.Label(
+    menu_frame,
+    text="File  ⋮  Exit",
+    font=("Segoe UI", 9, "bold"),
+    bg=SURFACE_COLOR,
+    fg=TEXT_DIM,
+    padx=15,
+    pady=5,
+    cursor="hand2"
+)
+btn_exit.pack(side="left")
+btn_exit.bind("<Button-1>", lambda e: root.destroy())
+btn_exit.bind("<Enter>", lambda e: btn_exit.config(fg=ACCENT_DANGER))
+btn_exit.bind("<Leave>", lambda e: btn_exit.config(fg=TEXT_DIM))
+
+# ─────────────────────────────────────────────
+# TAHAP 3: Main Content Area (LabelFrame)
+# ─────────────────────────────────────────────
+content_frame = tk.Frame(root, bg=BG_COLOR, padx=40, pady=10)
+content_frame.pack(fill="both", expand=True)
+
+lf_input = tk.LabelFrame(
+    content_frame,
+    text="  Conversion Tool  ",
+    font=("Segoe UI", 10, "bold"),
+    bg=SURFACE_COLOR,
+    fg=ACCENT_PRIMARY,
+    bd=0,
+    padx=25,
+    pady=25
+)
+lf_input.pack(fill="both", expand=True)
+
+# Grid Layout dalam LabelFrame
 tk.Label(
     lf_input,
-    text="Jarak (Meter)  :",
+    text="Distance (Meters)",
     font=("Segoe UI", 10),
-    bg=FRAME_BG,
-    fg=TEXT_COLOR,
-    anchor="e"
-).grid(row=0, column=0, sticky="e", pady=6)
+    bg=SURFACE_COLOR,
+    fg=TEXT_MAIN
+).grid(row=0, column=0, sticky="w", pady=(0, 5))
 
 entry_meter = tk.Entry(
     lf_input,
-    font=("Segoe UI", 11),
+    font=("Segoe UI", 12),
     bg=ENTRY_BG,
-    fg=ENTRY_FG,
+    fg="white",
     insertbackground="white",
     relief="flat",
-    bd=4,
-    width=18
+    highlightthickness=1,
+    highlightbackground=SURFACE_COLOR,
+    highlightcolor=ACCENT_PRIMARY,
+    width=25
 )
-entry_meter.grid(row=0, column=1, padx=(10, 0), pady=6, sticky="w")
-entry_meter.focus()   # fokus otomatis saat aplikasi dibuka
+entry_meter.grid(row=1, column=0, pady=(0, 20), ipady=5)
+entry_meter.focus()
 
-# Baris 1: Label "Hasil" (output)
 tk.Label(
     lf_input,
-    text="Hasil Konversi :",
+    text="Converted Result",
     font=("Segoe UI", 10),
-    bg=FRAME_BG,
-    fg=TEXT_COLOR,
-    anchor="e"
-).grid(row=1, column=0, sticky="e", pady=6)
+    bg=SURFACE_COLOR,
+    fg=TEXT_MAIN
+).grid(row=2, column=0, sticky="w", pady=(0, 5))
 
 label_hasil = tk.Label(
     lf_input,
     text="Hasil: -",
-    font=("Segoe UI", 11, "bold"),
-    bg=FRAME_BG,
-    fg="#bdc3c7",
-    anchor="w",
-    width=18
+    font=("Segoe UI", 14, "bold"),
+    bg=SURFACE_COLOR,
+    fg=TEXT_DIM,
+    anchor="w"
 )
-label_hasil.grid(row=1, column=1, padx=(10, 0), pady=6, sticky="w")
-
-# Konfigurasi kolom agar proporsional
-lf_input.columnconfigure(0, weight=1)
-lf_input.columnconfigure(1, weight=2)
+label_hasil.grid(row=3, column=0, sticky="w")
 
 # ─────────────────────────────────────────────
-# TAHAP 3: Tombol Aksi
+# TAHAP 4: Tombol Aksi (Buttons)
 # ─────────────────────────────────────────────
-btn_frame = tk.Frame(lf_input, bg=FRAME_BG)
-btn_frame.grid(row=2, column=0, columnspan=2, pady=(12, 4))
+btn_container = tk.Frame(lf_input, bg=SURFACE_COLOR)
+btn_container.grid(row=4, column=0, sticky="w", pady=(30, 0))
 
+# Tombol Konversi
 btn_konversi = tk.Button(
-    btn_frame,
-    text="⟳  Konversi ke KM",
+    btn_container,
+    text="Convert Now",
     font=("Segoe UI", 10, "bold"),
-    bg=BTN_CONVERT,
-    fg="white",
-    activebackground="#c0392b",
-    activeforeground="white",
+    bg=ACCENT_PRIMARY,
+    fg=BG_COLOR,
+    activebackground="#74c7ec",
+    activeforeground=BG_COLOR,
     relief="flat",
     cursor="hand2",
-    padx=16,
-    pady=6,
+    padx=20,
+    pady=8,
     command=konversi_jarak
 )
-btn_konversi.pack(side="left", padx=(0, 8))
+btn_konversi.pack(side="left", padx=(0, 10))
+btn_konversi.bind("<Enter>", lambda e: on_hover(btn_konversi, "#74c7ec"))
+btn_konversi.bind("<Leave>", lambda e: on_leave(btn_konversi, ACCENT_PRIMARY))
 
+# Tombol Reset
 btn_reset = tk.Button(
-    btn_frame,
-    text="✕  Reset",
+    btn_container,
+    text="Reset",
     font=("Segoe UI", 10),
-    bg=BTN_RESET,
-    fg="white",
-    activebackground="#666688",
+    bg=SURFACE_COLOR,
+    fg=TEXT_MAIN,
+    activebackground="#45475a",
     activeforeground="white",
     relief="flat",
+    highlightthickness=1,
+    highlightbackground=TEXT_DIM,
     cursor="hand2",
-    padx=14,
-    pady=6,
+    padx=20,
+    pady=8,
     command=reset_input
 )
 btn_reset.pack(side="left")
+btn_reset.bind("<Enter>", lambda e: on_hover(btn_reset, "#45475a"))
+btn_reset.bind("<Leave>", lambda e: on_leave(btn_reset, SURFACE_COLOR))
 
-# Izinkan tekan Enter untuk konversi langsung
+# Shortcut Enter
 root.bind("<Return>", lambda event: konversi_jarak())
 
 # ─────────────────────────────────────────────
-# TAHAP 3: Footer
+# TAHAP 5: Footer
 # ─────────────────────────────────────────────
 tk.Label(
     root,
-    text="UTS Pemrograman GUI  •  Rifqi Ardiansyah  •  2026",
-    font=("Segoe UI", 7),
+    text="Rifqi Ardiansyah • 2026 • Desktop Programming",
+    font=("Segoe UI", 8),
     bg=BG_COLOR,
-    fg="#555577"
-).pack(side="bottom", pady=4)
+    fg=TEXT_DIM
+).pack(side="bottom", pady=15)
 
-# ─────────────────────────────────────────────
-# TAHAP 1: Jalankan Event Loop
-# ─────────────────────────────────────────────
 root.mainloop()
