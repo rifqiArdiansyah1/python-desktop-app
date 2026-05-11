@@ -1,64 +1,29 @@
-# Implementation Plan: Aplikasi Konversi Jarak (Meter ke Kilometer) dengan Tkinter
+# Rencana Perbaikan UI/UX Aplikasi Konversi Jarak
 
-**Tujuan:**
-Membuat aplikasi desktop berbasis Python menggunakan pustaka Tkinter untuk mengonversi jarak dari satuan Meter ke Kilometer. Aplikasi ini dirancang untuk memenuhi syarat UTS Pemrograman GUI.
+## Deskripsi
+Dokumen ini berisi rencana kerja (roadmap) untuk melakukan perombakan antarmuka pengguna (UI) dan pengalaman pengguna (UX) pada aplikasi desktop Konversi Jarak (Meter ke Kilometer) berbasis Python Tkinter. Tujuannya adalah untuk membuat tampilan menjadi lebih modern, responsif, dan sesuai dengan referensi gambar `modern_distance_converter_v2.png`.
 
-## Spesifikasi Kebutuhan
+## Checklist Tugas (To-Do)
 
-### 1. Pengaturan Jendela (Window)
-- **Judul Jendela:** "UTS Pemrograman GUI - [Nama Anda]" (Pastikan placeholder `[Nama Anda]` diganti dengan nama pembuat).
-- **Ukuran Jendela:** Responsif dan rapi, disarankan `400x400`.
-- **Warna Latar Belakang:** Bukan warna putih standar (misalnya: biru muda, abu-abu muda, dll.) menggunakan `root.configure(bg=...)`.
+### 1. Pembaruan Tema Warna (Modern & Minimalis)
+- [ ] Mengganti palet warna yang lama (Navy/Merah) dengan palet warna yang lebih modern (menyesuaikan dengan nuansa pada referensi `modern_distance_converter_v2.png`).
+- [ ] Memperbarui warna latar belakang (background) aplikasi dan frame agar lebih segar.
+- [ ] Mengubah warna kolom input (Entry), teks, dan label keluaran (Output) agar selaras dengan tema baru.
+- [ ] Mengatur ulang warna tombol dengan kontras yang lebih baik.
 
-### 2. Tata Letak (Layouting)
-- Menggunakan widget `LabelFrame` untuk mengelompokkan elemen input dan output agar terlihat rapi dan terstruktur.
-- Menggunakan geometri manajer `Grid` untuk menyusun `Label` dan `Entry` secara presisi dan sejajar.
+### 2. Penyesuaian Ukuran Jendela Otomatis (Responsive)
+- [ ] Menghapus deklarasi ukuran mutlak seperti `root.geometry("430x320")`.
+- [ ] Memastikan layout manager (`pack` atau `grid`) dikonfigurasi dengan proporsional agar ukuran aplikasi secara otomatis menyesuaikan dengan besarnya konten.
+- [ ] Menambahkan batasan minimal ukuran seperti `root.minsize()` dan membiarkan Tkinter menghitung ukuran optimal dari komponen di dalamnya.
 
-### 3. Fitur Utama (Logika)
-- **Input:** Sebuah `Entry` widget sebagai tempat pengguna memasukkan nilai angka (dalam satuan Meter).
-- **Tombol Konversi:** Tombol bertuliskan "Konversi ke KM".
-- **Logika Konversi:** Saat tombol diklik, aplikasi akan:
-  1. Mengambil nilai dari `Entry`.
-  2. Mengonversi nilai tersebut menjadi angka pecahan (`float`).
-  3. Membagi nilai tersebut dengan 1000 untuk mendapatkan hasil konversi dalam satuan Kilometer.
-- **Output:** Menampilkan hasil konversi pada widget `Label` dengan format teks yang informatif (Contoh: "Hasil: 5.0 KM").
+### 3. Penambahan Fitur Visual & Estetika (Enhancement)
+- [ ] **Hover Effects:** Menambahkan efek perubahan warna ketika kursor mouse berada di atas (hover) tombol "Konversi" dan "Reset".
+- [ ] **Tipografi:** Menggunakan kombinasi font yang lebih rapi (misalnya variasi ukuran dan ketebalan "Segoe UI", "Helvetica", atau font modern lainnya).
+- [ ] **Padding & Spacing:** Memperbaiki jarak antar elemen (padding `padx`, `pady`) agar terlihat lebih bernapas dan tidak sesak.
+- [ ] *Catatan:* Penambahan elemen visual ini tidak boleh mengurangi, merusak, atau menghalangi fungsionalitas inti dari kalkulator konversi jarak.
 
-### 4. Keamanan & Interaksi (Validasi dan Menu)
-- **Validasi Input:** Jika pengguna memasukkan karakter selain angka (huruf, simbol) atau membiarkan input kosong, aplikasi harus menangkap error tersebut dan menampilkan `messagebox.showerror` dengan pesan peringatan: "Masukkan angka yang valid!".
-- **Menu Bar:** Tambahkan menu bar di bagian atas aplikasi yang berisi opsi "File". Di dalam menu "File", tambahkan perintah "Exit" yang terhubung dengan fungsi penutup aplikasi (`root.quit()` atau `root.destroy()`).
-
-## Rencana Implementasi
-
-**Tahap 1: Persiapan Environment dan Setup Jendela Utama**
-- [ ] Buat file Python utama (misalnya `main.py`).
-- [ ] Import pustaka `tkinter` dan `tkinter.messagebox`.
-- [ ] Inisialisasi jendela utama (`Tk()`).
-- [ ] Atur judul jendela, ukuran (`geometry`), dan warna latar belakang.
-
-**Tahap 2: Pembuatan Menu Bar**
-- [ ] Buat objek `Menu` utama.
-- [ ] Tambahkan menu dropdown "File".
-- [ ] Tambahkan opsi "Exit" ke dalam menu "File" dengan command untuk menutup aplikasi.
-- [ ] Pasang menu bar ke jendela utama (`root.config(menu=...)`).
-
-**Tahap 3: Desain UI (Layouting dengan LabelFrame dan Grid)**
-- [ ] Buat `LabelFrame` di dalam jendela utama untuk mengelompokkan konten dengan judul yang relevan (misal: "Kalkulator Konversi").
-- [ ] Di dalam `LabelFrame`, tambahkan label instruksi (misal: "Masukkan jarak dalam Meter:") dan widget `Entry`. Atur posisi menggunakan `grid`.
-- [ ] Tambahkan widget `Button` untuk melakukan konversi, tempatkan di bawah baris input.
-- [ ] Tambahkan widget `Label` kosong di bawah tombol yang nantinya akan diperbarui dengan teks hasil konversi.
-
-**Tahap 4: Implementasi Logika dan Validasi**
-- [ ] Buat fungsi `konversi_jarak()` yang dipanggil saat tombol konversi ditekan.
-- [ ] Di dalam fungsi tersebut, gunakan blok `try-except` untuk menangani proses konversi dari string (`Entry.get()`) menjadi angka (`float`).
-- [ ] Jika input valid, hitung hasilnya (nilai / 1000) dan perbarui teks pada label output.
-- [ ] Jika terjadi `ValueError` (input kosong atau non-angka), tampilkan `messagebox.showerror` dengan teks "Masukkan angka yang valid!".
-
-**Tahap 5: Pengujian Akhir**
-- [ ] Uji skenario input angka normal (misal: "5000"). Pastikan hasilnya menampilkan "5.0 KM".
-- [ ] Uji skenario input teks acak (misal: "abc"). Pastikan pesan error (messagebox) muncul.
-- [ ] Uji skenario input dibiarkan kosong. Pastikan pesan error (messagebox) muncul.
-- [ ] Uji fungsionalitas menu "File -> Exit" untuk memastikan aplikasi tertutup dengan benar.
-
----
-**Instruksi Tambahan:**
-Tulis kode secara rapi, berikan komentar (docstring/inline comments) pada bagian-bagian penting untuk menjelaskan alur kerja program, dan pastikan kode tersebut fungsional serta bebas dari *bug*.
+### 4. Relokasi Menu Bar
+- [ ] Menghapus implementasi standar Menu Bar (`tk.Menu(root)`) yang menempel di bagian window sistem.
+- [ ] Membuat Frame khusus (Custom Menu Frame) yang bertindak sebagai navigasi menu.
+- [ ] Meletakkan Custom Menu Frame ini **di bawah** Header/Judul Aplikasi.
+- [ ] Memindahkan fitur "File -> Exit" ke dalam bentuk tombol atau label (seperti dropdown semu atau inline button) pada Custom Menu Frame tersebut dengan fungsi yang sama (menutup aplikasi).
